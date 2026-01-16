@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rabbit & Wolf Game</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🐰 Rabbit & Wolf Game 🐺</h1>
+    </header>
+
+    <div class="game-controls">
+      <div class="player-info">
+        <input type="text" id="playerName" placeholder="Enter your name" maxlength="20">
+        <button id="joinBtn">Join Game</button>
+      </div>
+
+      <div class="board-controls">
+        <label for="boardSize">Board Size:</label>
+        <input type="number" id="boardSize" min="5" max="15" value="5">
+        <label for="wolfCount">Wolves:</label>
+        <input type="number" id="wolfCount" min="1" max="20" value="3">
+        <label for="prohibitionCount">Prohibitions:</label>
+        <input type="number" id="prohibitionCount" min="0" max="20" value="2">
+        <button id="resetBtn">Reset Game</button>
+        <button id="startBtn">Start Game</button>
+      </div>
+    </div>
+
+    <div class="game-info">
+      <div class="scores" id="scores"></div>
+      <div class="status" id="status">Waiting for players...</div>
+      <div class="message" id="message"></div>
+      <div class="training-stats" id="trainingStats" style="display: none;">
+        <div>Games Played: <span id="gamesPlayed">0</span></div>
+        <div>Wins: <span id="wins">0</span></div>
+        <div>Win Rate: <span id="winRate">0%</span></div>
+      </div>
+    </div>
+
+    <div class="game-board-container">
+      <div id="gameBoard" class="game-board"></div>
+    </div>
+
+    <div class="instructions">
+      <h3>How to Play:</h3>
+      <ul>
+        <li>Use arrow keys to move the rabbit</li>
+        <li>Reach the house (🏠) to win</li>
+        <li>Avoid prohibitions (⚠️) - they kill you!</li>
+        <li>If rabbit hits prohibition, it teleports to the first cell</li>
+        <li>Wolfs will chase you - avoid them!</li>
+      </ul>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.15.0/dist/tf.min.js"></script>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="ml.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
+
